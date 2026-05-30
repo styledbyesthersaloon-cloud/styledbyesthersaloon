@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Styled By Esther</title>
+<style>
+:root{
+  --ink:#202124;
+  --muted:#66615f;
+  --rose:#c66f8f;
+  --rose-dark:#9e4569;
+  --cream:#fff8f4;
+  --sage:#7f987f;
+  --line:#eadbd6;
+}
+*{
+  box-sizing:border-box;
+}
+html{
+  scroll-behavior:smooth;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+  color:var(--ink);
+  background:#fff;
+}
+img{
+  max-width:100%;
+  display:block;
+}
+a{
+  color:inherit;
+}
+.topbar{
+  position:fixed;
+  z-index:20;
+  top:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:16px 8%;
+  color:white;
+  background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0));
+}
+.brand{
+  font-weight:700;
+  letter-spacing:.5px;
+}
+.nav{
+  display:flex;
+  gap:22px;
+  font-size:14px;
+}
+.nav a{
+  text-decoration:none;
+}
+header{
+  min-height:92vh;
+  display:flex;
+  align-items:center;
+  color:white;
+  padding:96px 8% 50px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.42),rgba(0,0,0,.12)),
+    url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+}
+.hero{
+  max-width:680px;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1;
+  margin:0 0 18px;
+}
+.hero p{
+  max-width:560px;
+  font-size:20px;
+  margin:0 0 28px;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:48px;
+  padding:13px 24px;
+  background:var(--rose);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  border:1px solid transparent;
+  font-weight:700;
+}
+.btn.secondary{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.7);
+}
+section{
+  padding:72px 8%;
+}
+.section-head{
+  max-width:720px;
+  margin-bottom:28px;
+}
+h2{
+  font-size:clamp(30px,4vw,44px);
+  line-height:1.15;
+  margin:0 0 10px;
+}
+.section-head p{
+  color:var(--muted);
+  margin:0;
+}
+.services{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.card{
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+  box-shadow:0 12px 28px rgba(32,33,36,.07);
+}
+.card h3{
+  margin:0 0 8px;
+}
+.card p{
+  margin:0;
+  color:var(--muted);
+}
+.gallery{
+  background:var(--cream);
+}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.photo-card{
+  overflow:hidden;
+  border-radius:8px;
+  background:white;
+  border:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(32,33,36,.09);
+}
+.photo-card img{
+  width:100%;
+  height:310px;
+  object-fit:cover;
+}
+.photo-card div{
+  padding:18px;
+}
+.photo-card h3{
+  margin:0 0 6px;
+}
+.photo-card p{
+  margin:0;
+  color:var(--muted);
+}
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:34px;
+  align-items:center;
+}
+.split img{
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.testimonial{
+  background:#f4f7f0;
+}
+.quote{
+  max-width:850px;
+  padding:34px;
+  border-left:6px solid var(--sage);
+  background:white;
+  border-radius:8px;
+  box-shadow:0 12px 28px rgba(32,33,36,.06);
+}
+.quote p{
+  margin:0 0 16px;
+  font-size:22px;
+}
+form{
+  display:grid;
+  gap:14px;
+  max-width:720px;
+}
+input,textarea,select{
+  width:100%;
+  padding:14px 15px;
+  border:1px solid #d8cfca;
+  border-radius:8px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+}
+textarea{
+  min-height:130px;
+  resize:vertical;
+}
+button{
+  width:max-content;
+  min-height:48px;
+  padding:13px 24px;
+  border:none;
+  border-radius:8px;
+  background:var(--rose-dark);
+  color:white;
+  cursor:pointer;
+  font-weight:700;
+  font:inherit;
+}
+.button-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.button-row button{
+  margin:0;
+}
+.email-button{
+  background:var(--sage);
+}
+.booking-note{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+.qr-panel{
+  display:grid;
+  grid-template-columns:minmax(220px,320px) 1fr;
+  gap:28px;
+  align-items:center;
+  max-width:900px;
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 14px 34px rgba(32,33,36,.08);
+}
+.qr-panel img{
+  width:100%;
+  max-width:280px;
+  aspect-ratio:1;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+}
+.qr-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+footer{
+  background:#171717;
+  color:white;
+  padding:34px 8%;
+  text-align:center;
+}
+footer p{
+  margin:6px 0;
+}
+@media (max-width:900px){
+  .services,
+  .photo-grid,
+  .split{
+    grid-template-columns:1fr 1fr;
+  }
+  .nav{
+    display:none;
+  }
+}
+@media (max-width:640px){
+  .topbar{
+    padding:14px 6%;
+  }
+  header,
+  section{
+    padding-left:6%;
+    padding-right:6%;
+  }
+  .services,
+  .photo-grid,
+  .split{
+    grid-template-columns:1fr;
+  }
+  .photo-card img,
+  .split img{
+    height:260px;
+  }
+  button{
+    width:100%;
+  }
+  .button-row{
+    display:grid;
+  }
+  .qr-panel{
+    grid-template-columns:1fr;
+    padding:20px;
+  }
+  .qr-panel img{
+    margin:auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Styled By Esther</div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#gallery">Photos</a>
+    <a href="#booking">Booking</a>
+    <a href="#qr-booking">QR Code</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<header>
+  <div class="hero">
+    <h1>Styled By Esther</h1>
+    <p>Beauty, confidence, and style in one calm Nairobi salon experience.</p>
+    <div class="actions">
+      <a class="btn" href="#booking">Book Appointment</a>
+      <a class="btn secondary" href="#gallery">View Services</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="section-head">
+    <h2>Our Services</h2>
+    <p>Fresh hair, polished nails, flawless makeup, and relaxing treatments for everyday beauty and special occasions.</p>
+  </div>
+  <div class="services">
+    <div class="card">
+      <h3>Hair Styling</h3>
+      <p>Cuts, colouring, treatments, installation, and premium styling.</p>
+    </div>
+    <div class="card">
+      <h3>Acrylic Nails</h3>
+      <p>Beautiful acrylic sets with shaping, colour, art, and refills.</p>
+    </div>
+    <div class="card">
+      <h3>Makeup</h3>
+      <p>Soft glam, bridal looks, and professional makeup for events.</p>
+    </div>
+    <div class="card">
+      <h3>Hair Steaming</h3>
+      <p>Deep conditioning steam treatments to soften and refresh hair.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-head">
+    <h2>Service Photos</h2>
+    <p>A closer look at acrylic nails, nail care, and steam treatments available at Styled By Esther.</p>
+  </div>
+  <div class="photo-grid">
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Acrylic manicure with polished nails">
+      <div>
+        <h3>Acrylic Nails</h3>
+        <p>Custom length, clean shaping, glossy finishes, and detailed nail art.</p>
+      </div>
+    </article>
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=80" alt="Nail polish bottles and manicure tools">
+      <div>
+        <h3>Nail Care</h3>
+        <p>Manicure, pedicure, gel polish, cuticle care, and luxury finishing.</p>
+      </div>
+    </article>
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=900&q=80" alt="Salon hair treatment and styling service">
+      <div>
+        <h3>Steaming Services</h3>
+        <p>Moisture-rich steam treatments for relaxed, natural, and styled hair.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <h2>Beauty With A Personal Touch</h2>
+      <p>From quick refreshes to full transformations, every appointment is handled with care, neat finishing, and attention to the look you want.</p>
+      <p>Visit us for hair styling, acrylic nails, makeup, steaming, and spa-inspired treatments in Nairobi.</p>
+      <a class="btn" href="#booking">Reserve Your Slot</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=80" alt="Professional salon interior">
+  </div>
+</section>
+
+<section class="testimonial">
+  <h2>Why Clients Love Us</h2>
+  <div class="quote">
+    <p>"Amazing experience every time. Professional service, relaxing treatments, and beautiful results."</p>
+    <strong>- Happy Client</strong>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="section-head">
+    <h2>Book an Appointment</h2>
+    <p>Send your request and we will confirm the best available time.</p>
+  </div>
+  <form id="bookingForm">
+    <input id="clientName" placeholder="Your Name" aria-label="Your Name" required>
+    <input id="clientPhone" placeholder="Phone Number" aria-label="Phone Number" required>
+    <select id="clientService" aria-label="Select Service" required>
+      <option>Select Service</option>
+      <option>Hair Styling</option>
+      <option>Acrylic Nails</option>
+      <option>Nail Care</option>
+      <option>Makeup</option>
+      <option>Hair Steaming</option>
+      <option>Spa Treatment</option>
+    </select>
+    <textarea id="clientMessage" placeholder="Tell us what service you need" aria-label="Tell us what service you need"></textarea>
+    <div class="button-row">
+      <button type="button" id="whatsappBooking">Send via WhatsApp</button>
+      <button type="button" id="emailBooking" class="email-button">Send via Email</button>
+    </div>
+    <p class="booking-note">WhatsApp: +254 721 231 667 | Email: styledbyesthersaloon@gmail.com</p>
+  </form>
+</section>
+
+<section id="qr-booking" class="gallery">
+  <div class="section-head">
+    <h2>Scan to Book</h2>
+    <p>Clients can scan this code to open a WhatsApp booking request for Styled By Esther.</p>
+  </div>
+  <div class="qr-panel">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=https%3A%2F%2Fwa.me%2F254721231667%3Ftext%3DHello%2520Styled%2520By%2520Esther%252C%2520I%2520would%2520like%2520to%2520book%2520an%2520appointment." alt="QR code for Styled By Esther WhatsApp booking">
+    <div>
+      <h3>WhatsApp Booking QR</h3>
+      <p>Scan with a phone camera to start a booking request through WhatsApp. The client can then type their name, phone number, preferred service, and appointment time.</p>
+      <div class="qr-actions">
+        <a class="btn" href="https://wa.me/254721231667?text=Hello%20Styled%20By%20Esther%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Open WhatsApp</a>
+        <a class="btn secondary" href="mailto:styledbyesthersaloon@gmail.com?subject=New%20Booking%20Request%20-%20Styled%20By%20Esther">Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p><strong>Styled By Esther</strong></p>
+  <p>Nairobi, Kenya</p>
+  <p>WhatsApp: +254 721 231 667 | Email: styledbyesthersaloon@gmail.com</p>
+  <p>&copy; 2026 Styled By Esther. All rights reserved.</p>
+</footer>
+
+<script>
+const whatsappNumber = "254721231667";
+const bookingEmail = "styledbyesthersaloon@gmail.com";
+
+function getBookingMessage(){
+  const name = document.getElementById("clientName").value.trim();
+  const phone = document.getElementById("clientPhone").value.trim();
+  const service = document.getElementById("clientService").value;
+  const message = document.getElementById("clientMessage").value.trim();
+
+  return [
+    "Hello Styled By Esther, I would like to book an appointment.",
+    "",
+    `Name: ${name || "Not provided"}`,
+    `Phone: ${phone || "Not provided"}`,
+    `Service: ${service === "Select Service" ? "Not selected" : service}`,
+    `Details: ${message || "No extra details"}`
+  ].join("\n");
+}
+
+document.getElementById("whatsappBooking").addEventListener("click", function(){
+  const text = encodeURIComponent(getBookingMessage());
+  window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+});
+
+document.getElementById("emailBooking").addEventListener("click", function(){
+  const subject = encodeURIComponent("New Booking Request - Styled By Esther");
+  const body = encodeURIComponent(getBookingMessage());
+  window.location.href = `mailto:${bookingEmail}?subject=${subject}&body=${body}`;
+});
+</script>
+
+</body>
+</html>
